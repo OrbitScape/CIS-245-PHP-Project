@@ -1,0 +1,40 @@
+# Gitignore file creation assisted with AI
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.sample
+.ddev/.env*
+!.ddev/.env.example
+
+# PHP dependencies (commit composer.json and composer.lock)
+vendor/
+
+# JavaScript dependencies and build output (if using npm)
+node_modules/
+dist/
+build/
+
+# Logs, caches, and temporary files
+*.log
+.tmp/
+.cache/
+
+# Database exports and local data
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+
+# VS Code workspace settings
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
