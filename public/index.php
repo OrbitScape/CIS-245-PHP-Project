@@ -1,0 +1,100 @@
+<?php
+session_start();
+
+$page = $_GET['page'] ?? '';
+
+$pages = [
+    'home' => 'home.php',
+    'reportings' => 'reportings.php',
+    'myreportings' => 'myreportings.php'
+];
+
+if (is_string($page) && isset($pages[$page])) {
+
+    if (empty($_SESSION['isloggedin'])) {
+        header("Location: index.php");
+        exit();
+    }
+
+    require __DIR__ . '/../app/views/' . $pages[$page];
+    exit();
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Incident Reporting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Community Incident Reporting</h1>
+        <p>A safer and more connected community.</p>
+    </header>
+
+    <main>
+
+        <h2>Welcome to Our Website</h2>
+
+        <p>
+            This website allows users to report fictional
+            community incidents, view reports, and track
+            their status.
+        </p>
+
+        <?php if (!empty($_SESSION['isloggedin'])): ?>
+
+            <p>
+                Welcome,
+                <?php echo htmlspecialchars(
+                    $_SESSION['name'] ?? 'User',
+                    ENT_QUOTES,
+                    'UTF-8'
+                ); ?>
+            </p>
+
+            <a href="index.php?page=home">
+                Go to Dashboard
+            </a>
+
+        <?php else: ?>
+
+            <h2>Login</h2>
+
+            <form action="index.php?action=login" method="POST">
+
+                <label for="email">Email:</label>
+                <input type="email" id="email"
+                       name="email" required>
+
+                <br><br>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password"
+                       name="password" required>
+
+                <br><br>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p>Don't have an account?</p>
+            <a href="index.php?page=signup">Sign Up</a>
+
+        <?php endif; ?>
+
+    </main>
+
+    <footer>
+        <p>CIS 245 Group Project - Fall 2026</p>
+    </footer>
+
+</body>
+</html>
