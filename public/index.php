@@ -1,5 +1,35 @@
 <?php
 session_start();
+$action = $_GET['action'] ?? '';
+
+$actions = [
+    'login' => 'login.php',
+    'logout' => 'logout.php',
+    'publish' => 'publish.php'
+];
+
+if (is_string($action) && isset($actions[$action])) {
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        exit('Method not allowed.');
+    }
+
+    if ($action !== 'login' && empty($_SESSION['isloggedin'])) {
+        header('Location: index.php');
+        exit();
+    }
+
+    $file = __DIR__ . '/../app/backend/' . $actions[$action];
+
+    if (!is_file($file)) {
+        http_response_code(503);
+        exit('This feature is not available yet.');
+    }
+
+    require $file;
+    exit();
+}
 
 $page = $_GET['page'] ?? '';
 
