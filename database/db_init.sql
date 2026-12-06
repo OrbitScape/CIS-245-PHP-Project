@@ -27,7 +27,7 @@ CREATE TABLE `Users` (
   `username` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
   `email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
   `password_hash` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
-  `role` enum('USER','ADMIN') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `role` enum('USER','ADMIN') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci DEFAULT 'USER' NOT NULL,
   `signup_date` date NOT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `Users_UNIQUE` (`email`)
