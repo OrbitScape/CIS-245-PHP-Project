@@ -1,4 +1,6 @@
 <?php
+// Primary Author: Zack Voth
+
 session_start();
 $_SESSION['isloggedin'] = 0;
 session_destroy();

@@ -1,4 +1,6 @@
 <?php
+// Primary Author: Zack Voth
+
 require_once 'connection.php';
 
 // What should connection.php be in the context of a more professional site?
@@ -14,8 +16,6 @@ $password = $conn->real_escape_string($_POST['password']);
  */
 
 $login_query = "SELECT name, student_id, email, password FROM students WHERE email = '$email' AND password = '$password'";
-
-// PDO or MySQLI?
 
 $result = mysqli_query($conn, $login_query);
 if (mysqli_num_rows($result) == 0) {
