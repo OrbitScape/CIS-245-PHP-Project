@@ -22,7 +22,6 @@ build/
 .cache/
 
 # Database exports and local data
-!db_init.sql
 *.sql
 *.sql.gz
 *.sqlite
