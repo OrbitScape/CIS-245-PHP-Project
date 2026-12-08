@@ -1,10 +1,9 @@
 <?php
 // Primary Author: Zack Voth
 
-session_start();
-$_SESSION['isloggedin'] = 0;
+$_SESSION = [];
 session_destroy();
 
-header('location:index.php');
+// send user to index.php
 
-// Move to authorization.php when the coding for session control is OOP-based
+exit();

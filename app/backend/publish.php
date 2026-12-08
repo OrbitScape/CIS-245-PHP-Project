@@ -11,7 +11,8 @@ if (!isset($_SESSION['isloggedin']) || $_SESSION['isloggedin'] != 1) {
 
 require_once 'connection.php';
 
-class PublishIncident {
+class PublishIncident
+{
     private $conn;
     private $userId;
     private $title;
@@ -19,7 +20,8 @@ class PublishIncident {
     private $location;
     private $description;
 
-    public function __construct($conn, $userId, $title, $category, $location, $description) {
+    public function __construct($conn, $userId, $title, $category, $location, $description)
+    {
         $this->conn = $conn;
         $this->userId = $userId;
         $this->title = htmlentities(strip_tags(stripslashes($title)));
@@ -28,27 +30,32 @@ class PublishIncident {
         $this->description = htmlentities(strip_tags(stripslashes($description)));
     }
 
-    public function saveIncident() {
-        $contents = "Location: " . $this->location . " - " . $this->description;
-        $publishDate = date('Y-m-d');
+    public function saveIncident()
+    {
+        $contents = 'Location: ' . $this->location . ' - ' . $this->description;
+        $publishDate = date('Y-m-d H:i:s');
 
         $sql_add_query = "INSERT INTO incidents (user_id, title, contents, incident_type, publish_date)
                           VALUES ('" . $this->userId . "', '" . $this->title . "', '" . $contents . "', '" . $this->category . "', '" . $publishDate . "')";
 
         if (mysqli_query($this->conn, $sql_add_query) === FALSE) {
-            die("Could not publish the incident report: " . mysqli_error($this->conn));
+            die('Could not publish the incident report: ' . mysqli_error($this->conn));
         }
 
         return true;
     }
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (
-        isset($_POST['title']) && $_POST['title'] != "" &&
-        isset($_POST['category']) && $_POST['category'] != "" &&
-        isset($_POST['location']) && $_POST['location'] != "" &&
-        isset($_POST['description']) && $_POST['description'] != ""
+        isset($_POST['title']) &&
+        $_POST['title'] != '' &&
+        isset($_POST['category']) &&
+        $_POST['category'] != '' &&
+        isset($_POST['location']) &&
+        $_POST['location'] != '' &&
+        isset($_POST['description']) &&
+        $_POST['description'] != ''
     ) {
         $db = new Connection();
         $userId = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 0;
@@ -68,7 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             exit();
         }
     } else {
-        echo "Please fill in all required fields.";
+        echo 'Please fill in all required fields.';
     }
 }
 ?>

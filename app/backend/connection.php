@@ -1,15 +1,14 @@
 <?php
-class Connection {
+class Connection
+{
     private $db_hostname = 'localhost';
     private $db_database = 'incident_reporting';
     private $db_username = 'root';
     private $db_password = '';
-    public $conn;
-    
-    public function __construct() {
-        $this->connect();
-    }
-      protected function connect() {
+    private $conn;
+
+    protected function connect()
+    {
         $this->conn = mysqli_connect(
             $this->db_hostname,
             $this->db_username,
@@ -18,15 +17,17 @@ class Connection {
         );
 
         if (!$this->conn) {
-            die("Failed to connect to MySQL: " . mysqli_connect_error());
+            die('Failed to connect to MySQL: ' . mysqli_connect_error());
         }
+
+        return $this->conn;
     }
 
-    public function disconnect() {
+    public function disconnect()
+    {
         if ($this->conn) {
             mysqli_close($this->conn);
             $this->conn = null;
         }
     }
 }
-?>
