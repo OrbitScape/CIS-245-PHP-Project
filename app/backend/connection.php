@@ -1,12 +1,22 @@
 <?php
-$host = 'localhost';
-$db = 'community_incidents';
-$user = 'root';
-$pass = '';
+class Connection {
+    private $db_hostname = 'localhost';
+    private $db_database = 'incident_reporting';
+    private $db_username = 'root';
+    private $db_password = '';
+    public $conn;
 
-$conn = new mysqli($host, $user, $pass, $db);
+    public function __construct() {
+        $this->conn = mysqli_connect(
+            $this->db_hostname,
+            $this->db_username,
+            $this->db_password,
+            $this->db_database
+        );
 
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+        if (!$this->conn) {
+            die("Failed to connect to MySQL: " . mysqli_connect_error());
+        }
+    }
 }
 ?>
