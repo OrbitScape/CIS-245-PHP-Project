@@ -19,4 +19,9 @@ class Connection {
         }
     }
 }
-?>
+
+/*
+ * - We need this to be a class "class Connection" or something
+ * - Include a protected connect() function
+ * - Include a function to disconnect from the database
+ */
