@@ -5,8 +5,11 @@ class Connection {
     private $db_username = 'root';
     private $db_password = '';
     public $conn;
-
+    
     public function __construct() {
+        $this->connect();
+    }
+      protected function connect() {
         $this->conn = mysqli_connect(
             $this->db_hostname,
             $this->db_username,
@@ -18,10 +21,12 @@ class Connection {
             die("Failed to connect to MySQL: " . mysqli_connect_error());
         }
     }
-}
 
-/*
- * - We need this to be a class "class Connection" or something
- * - Include a protected connect() function
- * - Include a function to disconnect from the database
- */
+    public function disconnect() {
+        if ($this->conn) {
+            mysqli_close($this->conn);
+            $this->conn = null;
+        }
+    }
+}
+?>
