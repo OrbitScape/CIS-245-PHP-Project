@@ -1,17 +1,40 @@
 <?php
 // Primary Author: Zack Voth
 
-abstract class Account extends Connection
+class Account extends Connection
 {
+    private $userId;
+    private $email;
     private $role;
-    // does this need more variables?
+
+    /*
+     * This class will act as both user and admin, depending on
+     * what is assigned.
+     *
+     * Most of the functions will work for all of them, but some
+     * will have role detection to restrict users.
+     */
 
     public function __construct()
     {
-        throw new \Exception('Not implemented');
+        $this->userId = $_SESSION['userId'];
+        $this->email = $_SESSION['email'];
+        $this->role = $_SESSION['role'];
     }
 
-    // functions that are for users and admin to implement
-    public function publishIncident() {}
-    public function deleteIncident() {}
+    public function publishIncident(array $incidentParameters)
+    {
+        // publish functionality
+        // (a publish-handler.php will set up an array with all the parameters)
+    }
+
+    public function updateStatus($incidentId)
+    {
+        // status updater for other user's incidents
+    }
+
+    public function deleteIncident($incidentId)
+    {
+        // delete functionality (from any account)
+    }
 }

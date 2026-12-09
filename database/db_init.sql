@@ -26,9 +26,10 @@ CREATE TABLE `incidents` (
   `incident_id` int NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL,
   `title` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
-  `contents` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
   `category` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL,
   `location` varchar(100) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+  `status` enum('NEW','IN_PROGRESS','RESOLVED') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci NOT NULL DEFAULT 'NEW',
   `publish_date` date NOT NULL,
   PRIMARY KEY (`incident_id`),
   KEY `incidents_Users_FK` (`user_id`),
@@ -82,4 +83,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08 22:33:38
+-- Dump completed on 2026-12-08 23:26:33
