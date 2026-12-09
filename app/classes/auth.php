@@ -1,4 +1,3 @@
-
 <?php
 // Primary Author: Zack Voth
 // Authentication security and session updates
@@ -26,6 +25,7 @@ class Auth extends Connection
 
         $_SESSION['user_id'] = $user['user_id'];
         $_SESSION['username'] = $user['username'];
+        $_SESSION['name'] = $user['username'];
         $_SESSION['email'] = $user['email'];
         $_SESSION['role'] = strtolower($user['role']);
         $_SESSION['isloggedin'] = 1;

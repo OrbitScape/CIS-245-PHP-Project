@@ -1,9 +1,8 @@
-
 <?php
 // Primary Author: Zack Voth
 // Login validation and dashboard redirection updates
 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/../classes/auth.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
