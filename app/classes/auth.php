@@ -24,8 +24,8 @@ class Auth extends Connection
         session_regenerate_id(true);
 
         $_SESSION['user_id'] = $user['user_id'];
-        $_SESSION['username'] = $user['username'];
-        $_SESSION['name'] = $user['username'];
+        $_SESSION['username'] = $user['name'];
+        $_SESSION['name'] = $user['name'];
         $_SESSION['email'] = $user['email'];
         $_SESSION['role'] = strtolower($user['role']);
         $_SESSION['isloggedin'] = 1;
@@ -33,10 +33,10 @@ class Auth extends Connection
 
     public function login()
     {
-        $query = 'SELECT user_id, username, email,
+        $query = 'SELECT user_id, name, email,
                   password_hash, role
-                  FROM Users
-                  WHERE username = ? AND email = ?';
+                  FROM users
+                  WHERE name = ? AND email = ?';
 
         $conn = $this->connect();
         $data = $conn->prepare($query);

@@ -20,7 +20,7 @@ if (is_string($action) && isset($actions[$action])) {
         exit();
     }
 
-    $file = __DIR__ . '/../app/backend/' . $actions[$action];
+    $file = __DIR__ . '/../app/controllers/' . $actions[$action];
 
     if (!is_file($file)) {
         http_response_code(503);
@@ -133,8 +133,7 @@ if (is_string($page) && isset($pages[$page])) {
 
 
             <p>Don't have an account?</p>
-            <a href="index.php?page=signup">Sign Up</a>
-
+            <a href="register.php">Sign Up</a>
         <?php endif; ?>
 
     </main>
