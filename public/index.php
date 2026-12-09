@@ -33,11 +33,14 @@ if (is_string($action) && isset($actions[$action])) {
 
 $page = $_GET['page'] ?? '';
 
+
 $pages = [
     'home' => 'home.php',
     'reportings' => 'reportings.php',
-    'myreportings' => 'myreportings.php'
+    'myreportings' => 'myreportings.php',
+    'sitecontrols' => 'sitecontrols.php'
 ];
+
 
 if (is_string($page) && isset($pages[$page])) {
 
@@ -97,23 +100,37 @@ if (is_string($page) && isset($pages[$page])) {
 
             <h2>Login</h2>
 
-            <form action="index.php?action=login" method="POST">
+           
+<form action="index.php?action=login" method="POST">
 
-                <label for="email">Email:</label>
-                <input type="email" id="email"
-                       name="email" required>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
 
-                <br><br>
+    <br><br>
 
-                <label for="password">Password:</label>
-                <input type="password" id="password"
-                       name="password" required>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
 
-                <br><br>
+    <br><br>
 
-                <button type="submit">Login</button>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
 
-            </form>
+    <br><br>
+
+    <label for="role">Account Role:</label>
+    <select id="role" name="role" required>
+        <option value="">Select Role</option>
+        <option value="USER">User</option>
+        <option value="ADMIN">Admin</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Login</button>
+
+</form>
+
 
             <p>Don't have an account?</p>
             <a href="index.php?page=signup">Sign Up</a>

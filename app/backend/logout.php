@@ -1,9 +1,13 @@
 <?php
 // Primary Author: Zack Voth
+// Logout and redirection update
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $_SESSION = [];
 session_destroy();
 
-// send user to index.php
-
+header('Location: index.php');
 exit();
