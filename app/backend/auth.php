@@ -3,14 +3,13 @@
 
 class Auth extends Connection
 {
-    private $username;
+    private $name;
     private $email;
     private $password;
     private $role;
 
-    public function __construct($username, $email, $password, $role)
+    public function __construct($email, $password, $role)
     {
-        $this->username = $username;
         $this->email = $email;
         $this->password = $password;
         $this->role = $role;
@@ -18,7 +17,7 @@ class Auth extends Connection
 
     private function setSession()
     {
-        $_SESSION['username'] = $this->username;
+        $_SESSION['name'] = $this->name;
         $_SESSION['email'] = $this->email;
         $_SESSION['role'] = $this->role;
         $_SESSION['isloggedin'] = 1;
@@ -26,10 +25,10 @@ class Auth extends Connection
 
     public function login()
     {
-        $query = 'SELECT user_id, username, email, password_hash, role FROM Users WHERE username = ? AND email = ?';
+        $query = 'SELECT user_id, username, email, password_hash, role FROM Users WHERE email = ?';
         $data = $this->connect()->prepare($query);
 
-        $data->bind_param('ss', $this->username, $this->email);
+        $data->bind_param('s', $this->email);
         if (!$data->execute()) {
             die();
         }

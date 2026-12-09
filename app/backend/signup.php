@@ -3,20 +3,20 @@
 
 class Signup extends Connection
 {
-    private $username;
+    private $name;
     private $email;
     private $password;
 
-    public function __construct($username, $email, $password)
+    public function __construct($name, $email, $password)
     {
-        $this->username = $username;
+        $this->name = $name;
         $this->email = $email;
         $this->password = $password;
     }
 
-    public function checkForExistingAccount($username, $email)
+    public function checkForExistingAccount($name, $email)
     {
-        $query = "SELECT username, email FROM Users WHERE username = '$username' OR email = '$email'";
+        $query = "SELECT username, email FROM Users WHERE name = '$name' AND email = '$email'";
         $result = $this->connect()->execute_query($query);
 
         if (mysqli_num_rows($result) == 0) {
@@ -36,19 +36,19 @@ class Signup extends Connection
         }
 
         // Error check #2: the username and email must be unique
-        $unique = $this->checkForExistingAccount($this->username, $this->email);
+        $unique = $this->checkForExistingAccount($this->name, $this->email);
         if (!$unique) {
             return false;
         }
 
         // Query to add the user to the database using prepared values
-        $query = "INSERT INTO Users ('username', 'email', 'password_hash', 'signup_date') VALUES (?, ?, ?, ?)";
+        $query = "INSERT INTO Users ('name', 'email', 'password_hash', 'signup_date') VALUES (?, ?, ?, ?)";
         $entry = $this->connect()->prepare($query);
 
         $passwordHash = password_hash($this->password, PASSWORD_DEFAULT);
         $today = date('Y-m-d H:i:s');
 
-        $entry->bind_param('ssss', $this->username, $this->email, $passwordHash, $today);
+        $entry->bind_param('ssss', $this->name, $this->email, $passwordHash, $today);
         if (!$entry->execute()) {
             die();
         }
