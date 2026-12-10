@@ -16,7 +16,7 @@ class Signup extends Connection
 
     public function checkForExistingAccount($name, $email)
     {
-        $query = "SELECT username, email FROM Users WHERE name = '$name' AND email = '$email'";
+        $query = "SELECT name, email FROM users WHERE name = '$name' AND email = '$email'";
         $result = $this->connect()->execute_query($query);
 
         if (mysqli_num_rows($result) == 0) {
@@ -31,7 +31,7 @@ class Signup extends Connection
     public function signupUser()
     {
         // Error check #1: all parameters must be entered to sign up
-        if (!isset($this->username, $this->email, $this->password)) {
+        if (!isset($this->name, $this->email, $this->password)) {
             return false;
         }
 
@@ -42,7 +42,7 @@ class Signup extends Connection
         }
 
         // Query to add the user to the database using prepared values
-        $query = "INSERT INTO Users ('name', 'email', 'password_hash', 'signup_date') VALUES (?, ?, ?, ?)";
+        $query = "INSERT INTO users ('name', 'email', 'password_hash', 'signup_date') VALUES (?, ?, ?, ?)";
         $entry = $this->connect()->prepare($query);
 
         $passwordHash = password_hash($this->password, PASSWORD_DEFAULT);
