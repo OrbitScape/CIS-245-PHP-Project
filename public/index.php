@@ -3,6 +3,7 @@ session_start();
 $action = $_GET['action'] ?? '';
 
 $actions = [
+    'signup' => 'signup-handler.php',
     'login' => 'login.php',
     'logout' => 'logout.php',
     'publish' => 'publish.php'
@@ -99,22 +100,22 @@ if (is_string($page) && isset($pages[$page])) {
            
 <form action="index.php?action=login" method="POST">
 
-    <label for="username">Username:</label>
+    <label for="username">Username:</label><br>
     <input type="text" id="username" name="username" required>
 
     <br><br>
 
-    <label for="email">Email:</label>
+    <label for="email">Email:</label><br>
     <input type="email" id="email" name="email" required>
 
     <br><br>
 
-    <label for="password">Password:</label>
+    <label for="password">Password:</label><br>
     <input type="password" id="password" name="password" required>
 
     <br><br>
 
-    <label for="role">Account Role:</label>
+    <label for="role">Account Role:</label><br>
     <select id="role" name="role" required>
         <option value="">Select Role</option>
         <option value="USER">User</option>

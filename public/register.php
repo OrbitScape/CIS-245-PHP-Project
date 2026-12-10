@@ -19,7 +19,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <main>
         <h2>Sign Up</h2>
 
-        <form method="POST" action="../sign-uphandler.php">
+        <form method="POST" action="/index.php?page=signup">
             <p>
                 <label for="name">Name:</label><br>
                 <input type="text" id="name" name="name" required>

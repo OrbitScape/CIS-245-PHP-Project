@@ -1,17 +1,16 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 if (empty($_SESSION['isloggedin'])) {
-    header("Location: index.php");
+    header('Location: index.php');
     exit();
 }
 
 if (($_SESSION['role'] ?? '') !== 'user') {
     http_response_code(403);
-    exit("Access denied.");
+    exit('Access denied.');
 }
 
 if (empty($_SESSION['csrf_token'])) {
