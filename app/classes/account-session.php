@@ -33,12 +33,28 @@ class AccountSession extends Connection
         $_SESSION['role'] = $result['role'];
     }
 
+    public function verifyRole($userId)
+    {
+        // This function is used for whenever there is role-specific actions.
+        // Checks if the session role value has been tampered with.
+
+        $query = 'SELECT role FROM users WHERE user_id = ?';
+        $result = $this->connect()->prepare($query);
+
+        $result->execute([$userId]);
+        $role = $result->get_result();
+        $this->disconnect();
+
+        $role = $role->fetch_assoc();
+        if ($role['role'] != $_SESSION['role']) {
+            return false;
+        }
+        return true;
+    }
+
     // ===== Functions for user and admin functionality =====
     public function publishIncident(array $incidentParameters)
     {
-        // publish functionality
-        // (a publish-handler.php will set up an array with all the parameters)
-
         $query = "INSERT INTO incidents ('user_id', 'title', 'description', 'category', 'location', 'publish_date') VALUES (?, ?, ?, ?, ?, ?)";
         $publish = $this->connect()->prepare($query);
 
@@ -46,15 +62,24 @@ class AccountSession extends Connection
         array_push($incidentParameters, $publishDate);
 
         $publish->execute([$incidentParameters]);
+        $this->disconnect();
     }
 
-    public function updateStatus($incidentId)
+    public function updateStatus($incidentId, $newStatus)
     {
-        // status updater for other user's incidents
+        $query = 'UPDATE FROM incidents SET status = ? WHERE incident_id = ?';
+        $update = $this->connect()->prepare($query);
+
+        $update->execute([$newStatus, $incidentId]);
+        $this->disconnect();
     }
 
     public function deleteIncident($incidentId)
     {
-        // delete functionality (from any account)
+        $query = 'DELETE FROM incidents WHERE incident_id = ?';
+        $delete = $this->connect()->prepare($query);
+
+        $delete->execute([$incidentId]);
+        $this->disconnect();
     }
 }
