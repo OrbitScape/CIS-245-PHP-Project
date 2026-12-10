@@ -19,7 +19,7 @@ $password = trim($_POST['password'] ?? '');
 
 $signup = new Signup($name, $email, $password);
 if ($signup->signupUser()) {
-    // send user to index
+    header('Location: index.php');
 }
 
 // notify that the login info was incorrect
