@@ -17,7 +17,7 @@ class AccountSession extends Connection
             return false;
         }
 
-       if (!password_verify($password, $result['password_hash']) || $role != $result['role']) {
+        if (!password_verify($password, $result['password_hash']) || $role != $result['role']) {
             return false;
         }
 
@@ -59,14 +59,14 @@ class AccountSession extends Connection
     // ===== Functions for user and admin functionality =====
     public function publishIncident(array $incidentParameters)
     {
-        $query = "INSERT INTO incidents ('user_id', 'title', 'description', 'category', 'location', 'publish_date') VALUES (?, ?, ?, ?, ?, ?)";
+        $query = 'INSERT INTO incidents (user_id, title, description, category, location, publish_date) VALUES (?, ?, ?, ?, ?, ?)';
         $publish = $this->connect()->prepare($query);
 
         $publishDate = date('Y-m-d H:i:s');
         array_push($incidentParameters, $publishDate);
+        $publish->bind_param('isssss', $incidentParameters[0], $incidentParameters[1], $incidentParameters[2], $incidentParameters[3], $incidentParameters[4], $publishDate);
 
-        $publish->execute([$incidentParameters]);
-        $this->disconnect();
+        return $publish->execute();
     }
 
     public function updateStatus($incidentId, $status)
@@ -78,8 +78,9 @@ class AccountSession extends Connection
 
         $query = 'UPDATE FROM incidents SET status = ? WHERE incident_id = ?';
         $update = $this->connect()->prepare($query);
+        $update->bind_param('si', $status, $incidentId);
 
-        $update->execute([$status, $incidentId]);
+        $update->execute();
         $this->disconnect();
         return true;
     }
@@ -93,8 +94,9 @@ class AccountSession extends Connection
 
         $query = 'DELETE FROM incidents WHERE incident_id = ?';
         $delete = $this->connect()->prepare($query);
+        $delete->bind_param('i', $incidentId);
 
-        $delete->execute([$incidentId]);
+        $delete->execute();
         $this->disconnect();
         return true;
     }

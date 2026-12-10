@@ -22,7 +22,7 @@ if ($title === '' || $category === '' || $location === '' || $description === ''
     exit('Please complete all incident report fields.');
 }
 
-$incidentParameters = array($userId, $title, $category, $location, $description);
+$incidentParameters = array($userId, $title, $description, $category, $location);
 $accountSession = new AccountSession();
 
 if ($accountSession->publishIncident($incidentParameters)) {

@@ -18,3 +18,10 @@ $status = htmlentities(strip_tags(stripslashes($_POST['status'])));
 if ($incidentId === '' || $status === '') {
     exit('Please complete all status update fields.');
 }
+
+$accountSession = new AccountSession();
+
+if ($accountSession->updateStatus($incidentId, $status)) {
+    header('location:index.php?page=myreportings');
+    exit();
+}

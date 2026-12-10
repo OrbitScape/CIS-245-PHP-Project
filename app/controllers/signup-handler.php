@@ -1,5 +1,4 @@
 <?php
-// Primary Author: Zack Voth
 
 require_once __DIR__ . '/../classes/connection.php';
 require_once __DIR__ . '/../classes/signup.php';
@@ -23,6 +22,6 @@ if ($signup->signupUser()) {
     exit();
 }
 
-echo 'Incorrect Signup details.';
+echo 'There was a problem signing you up...';
 echo '<br><br>';
 echo '<a href="register.php">Try Again</a>';

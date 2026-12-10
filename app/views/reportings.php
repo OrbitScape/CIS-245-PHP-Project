@@ -8,7 +8,7 @@ if (empty($_SESSION['isloggedin'])) {
     exit();
 }
 
-if (($_SESSION['role'] ?? '') !== 'user') {
+if (($_SESSION['role'] ?? '') !== 'USER') {
     http_response_code(403);
     exit('Access denied.');
 }
@@ -77,13 +77,6 @@ if (empty($_SESSION['csrf_token'])) {
 
         <textarea id="description" name="description"
                   rows="5" maxlength="2000" required></textarea>
-
-        <br><br>
-
-        <label>
-            <input type="checkbox" name="anonymous" value="1">
-            Submit anonymously
-        </label>
 
         <br><br>
 
