@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -10,12 +9,12 @@ if (empty($_SESSION['isloggedin'])) {
 }
 
 $name = htmlspecialchars(
-    $_SESSION['name'] ?? 'User',
+    $_SESSION['username'] ?? 'User',
     ENT_QUOTES,
     'UTF-8'
 );
 
-$role = $_SESSION['role'] ?? '';
+$role = strtolower($_SESSION['role'] ?? '');
 ?>
 
 <!DOCTYPE html>
@@ -35,13 +34,20 @@ $role = $_SESSION['role'] ?? '';
 
 <main>
 
-    <h2>Welcome, <?php echo $name; ?>!</h2>
+    <h2>Welcome, <?= $name ?>!</h2>
 
     <?php if ($role === 'admin'): ?>
 
         <h3>Administrator Dashboard</h3>
 
-        <p>Review incidents and update their status.</p>
+        <p>Manage community incidents and monitor reports.</p>
+
+        <ul>
+            <li>View all incidents</li>
+            <li>Create new incidents</li>
+            <li>Delete incidents</li>
+            <li>Update incident status</li>
+        </ul>
 
         <a href="index.php?page=sitecontrols">
             Manage Incidents
@@ -51,7 +57,7 @@ $role = $_SESSION['role'] ?? '';
 
         <h3>User Dashboard</h3>
 
-        <p>Submit and manage your community reports.</p>
+        <p>View and submit community incident reports.</p>
 
         <a href="index.php?page=reportings">
             Community Reports
