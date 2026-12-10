@@ -1,8 +1,8 @@
 <?php
 // Primary Author: Zack Voth
 
-require_once __DIR__ . '/app/classes/connection.php';
-require_once __DIR__ . '/app/classes/signup.php';
+require_once __DIR__ . '/../classes/connection.php';
+require_once __DIR__ . '/../classes/signup.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
