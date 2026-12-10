@@ -7,7 +7,8 @@ class AccountSession extends Connection
     {
         $query = 'SELECT user_id, name, email, password_hash, role FROM users WHERE email = ?';
         $data = $this->connect()->prepare($query);
-        $data->execute([$email]);
+        $data->bind_param('s', $email);
+        $data->execute();
 
         $result = $data->get_result();
         $result = $result->fetch_assoc();
@@ -16,7 +17,7 @@ class AccountSession extends Connection
             return false;
         }
 
-        if (!password_verify($password, $result['password_hash']) && $role != $result['role']) {
+       if (!password_verify($password, $result['password_hash']) || $role != $result['role']) {
             return false;
         }
 
