@@ -1,8 +1,7 @@
 <?php
-// Primary Author: Zack Voth
-// Login validation and dashboard redirection updates
 
-require_once __DIR__ . '/../classes/auth.php';
+require_once 'connection.php';
+require_once 'account-session.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -13,13 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Method not allowed.');
 }
 
-$username = trim($_POST['username'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 $role = strtoupper(trim($_POST['role'] ?? ''));
 
 if (
-    $username === '' ||
     $email === '' ||
     $password === '' ||
     !in_array($role, ['USER', 'ADMIN'], true)
@@ -27,14 +24,8 @@ if (
     exit('Please complete all login fields.');
 }
 
-$auth = new Auth(
-    $username,
-    $email,
-    $password,
-    $role
-);
-
-if ($auth->login()) {
+$accountSession = new AccountSession();
+if ($accountSession->login($email, $password, $role)) {
     header('Location: index.php?page=home');
     exit();
 }
