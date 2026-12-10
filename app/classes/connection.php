@@ -1,10 +1,10 @@
 <?php
 class Connection
 {
-    private $db_hostname = 'localhost';
+    private $db_hostname = 'db';
     private $db_database = 'incident_reporting';
     private $db_username = 'root';
-    private $db_password = '';
+    private $db_password = 'root';
     private $conn;
 
     protected function connect()

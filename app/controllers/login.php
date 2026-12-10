@@ -1,7 +1,7 @@
 <?php
 
-require_once 'connection.php';
-require_once 'account-session.php';
+require_once __DIR__ . '/../classes/connection.php';
+require_once __DIR__ . '/../classes/account-session.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -16,11 +16,7 @@ $email = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 $role = strtoupper(trim($_POST['role'] ?? ''));
 
-if (
-    $email === '' ||
-    $password === '' ||
-    !in_array($role, ['USER', 'ADMIN'], true)
-) {
+if ($email === '' || $password === '' || !in_array($role, ['USER', 'ADMIN'], true)) {
     exit('Please complete all login fields.');
 }
 

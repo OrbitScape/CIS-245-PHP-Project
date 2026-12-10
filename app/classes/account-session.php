@@ -1,16 +1,13 @@
 <?php
-// Primary Author: Zack Voth
 
 class AccountSession extends Connection
 {
     // ===== Functions for system authentication =====
     public function login($email, $password, $role)
     {
-        $query = 'SELECT user_id, username, email, password_hash, role FROM Users WHERE email = ?';
+        $query = 'SELECT user_id, name, email, password_hash, role FROM users WHERE email = ?';
         $data = $this->connect()->prepare($query);
-
-        $data->bind_param('s', $email);
-        if (!$data->execute()) {
+        if (!$data->execute([$email])) {
             die();
         }
 
@@ -25,15 +22,16 @@ class AccountSession extends Connection
         return true;
     }
 
-    private function setSession($result)
+    private function setSession(array $result)
     {
         $_SESSION['userId'] = $result['user_id'];
         $_SESSION['name'] = $result['name'];
         $_SESSION['email'] = $result['email'];
         $_SESSION['role'] = $result['role'];
+        $_SESSION['isloggedin'] = 1;
     }
 
-    public function verifyRole($userId)
+    public function verifyRole()
     {
         // This function is used for whenever there is role-specific actions.
         // Checks if the session role value has been tampered with.
@@ -41,7 +39,9 @@ class AccountSession extends Connection
         $query = 'SELECT role FROM users WHERE user_id = ?';
         $result = $this->connect()->prepare($query);
 
+        $userId = $_SESSION['userId'];
         $result->execute([$userId]);
+
         $role = $result->get_result();
         $this->disconnect();
 
@@ -65,21 +65,33 @@ class AccountSession extends Connection
         $this->disconnect();
     }
 
-    public function updateStatus($incidentId, $newStatus)
+    public function updateStatus($incidentId, $status)
     {
+        if (!$this->verifyRole() && $_SESSION['role'] == 'ADMIN') {
+            // Role not allowed to use this function
+            return false;
+        }
+
         $query = 'UPDATE FROM incidents SET status = ? WHERE incident_id = ?';
         $update = $this->connect()->prepare($query);
 
-        $update->execute([$newStatus, $incidentId]);
+        $update->execute([$status, $incidentId]);
         $this->disconnect();
+        return true;
     }
 
     public function deleteIncident($incidentId)
     {
+        if (!$this->verifyRole() && $_SESSION['role'] == 'ADMIN') {
+            // Role not allowed to use this function
+            return false;
+        }
+
         $query = 'DELETE FROM incidents WHERE incident_id = ?';
         $delete = $this->connect()->prepare($query);
 
         $delete->execute([$incidentId]);
         $this->disconnect();
+        return true;
     }
 }

@@ -9,7 +9,6 @@ $actions = [
 ];
 
 if (is_string($action) && isset($actions[$action])) {
-
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         http_response_code(405);
         exit('Method not allowed.');
@@ -33,7 +32,6 @@ if (is_string($action) && isset($actions[$action])) {
 
 $page = $_GET['page'] ?? '';
 
-
 $pages = [
     'home' => 'home.php',
     'reportings' => 'reportings.php',
@@ -41,11 +39,9 @@ $pages = [
     'sitecontrols' => 'sitecontrols.php'
 ];
 
-
 if (is_string($page) && isset($pages[$page])) {
-
     if (empty($_SESSION['isloggedin'])) {
-        header("Location: index.php");
+        header('Location: index.php');
         exit();
     }
 
