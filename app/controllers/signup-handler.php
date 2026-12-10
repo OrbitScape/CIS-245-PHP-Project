@@ -1,8 +1,8 @@
 <?php
 // Primary Author: Zack Voth
 
-require_once __DIR__ . '/app/classes/connection.php';
-require_once __DIR__ . '/app/classes/signup.php';
+require_once __DIR__ . '/../classes/connection.php';
+require_once __DIR__ . '/../classes/signup.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -19,7 +19,7 @@ $password = trim($_POST['password'] ?? '');
 
 $signup = new Signup($name, $email, $password);
 if ($signup->signupUser()) {
-    // send user to index
+    header('Location: index.php');
 }
 
 // notify that the login info was incorrect
