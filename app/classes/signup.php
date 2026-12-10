@@ -41,7 +41,7 @@ class Signup extends Connection
         }
 
         // Query to add the user to the database using prepared values
-        $query = "INSERT INTO users ('name', 'email', 'password_hash', 'signup_date') VALUES (?, ?, ?, ?)";
+        $query = "INSERT INTO users (name, email, password_hash, signup_date) VALUES (?, ?, ?, ?)";
         $entry = $this->connect()->prepare($query);
 
         $passwordHash = password_hash($this->password, PASSWORD_DEFAULT);

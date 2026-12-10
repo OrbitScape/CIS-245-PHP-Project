@@ -15,7 +15,7 @@ if (is_string($action) && isset($actions[$action])) {
         exit('Method not allowed.');
     }
 
-    if ($action !== 'login' && empty($_SESSION['isloggedin'])) {
+    if ($action !== 'login' && $action !== 'signup' && empty($_SESSION['isloggedin'])) {
         header('Location: index.php');
         exit();
     }
