@@ -1,5 +1,4 @@
 <?php
-// Primary Author: Zack Voth
 
 class Signup extends Connection
 {
@@ -14,12 +13,15 @@ class Signup extends Connection
         $this->password = $password;
     }
 
-    public function checkForExistingAccount($name, $email)
+    public function checkForExistingAccount($email)
     {
-        $query = "SELECT name, email FROM users WHERE name = '$name' AND email = '$email'";
-        $result = $this->connect()->execute_query($query);
+        $query = 'SELECT email FROM users WHERE email = ?';
+        $result = $this->connect()->prepare($query);
 
-        if (mysqli_num_rows($result) == 0) {
+        $result->bind_param('s', $email);
+        $result->execute();
+
+        if ($result->get_result()->num_rows === 0) {
             return true;
             // The user is permitted to make the account
         } else {
@@ -30,14 +32,11 @@ class Signup extends Connection
 
     public function signupUser()
     {
-        // Error check #1: all parameters must be entered to sign up
-        if (!isset($this->name, $this->email, $this->password)) {
+        if ($this->name === '' || $this->email === '' || $this->password === '') {
             return false;
         }
 
-        // Error check #2: the username and email must be unique
-        $unique = $this->checkForExistingAccount($this->name, $this->email);
-        if (!$unique) {
+        if (!$this->checkForExistingAccount($this->email)) {
             return false;
         }
 
@@ -49,10 +48,7 @@ class Signup extends Connection
         $today = date('Y-m-d H:i:s');
 
         $entry->bind_param('ssss', $this->name, $this->email, $passwordHash, $today);
-        if (!$entry->execute()) {
-            die();
-        }
-
+        $entry->execute();
         return true;
     }
 }

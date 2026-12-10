@@ -15,12 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $name = trim($_POST['name'] ?? '');
 $email = trim($_POST['email'] ?? '');
-$password = trim($_POST['password'] ?? '');
+$password = $_POST['password'] ?? '';
 
 $signup = new Signup($name, $email, $password);
 if ($signup->signupUser()) {
     header('Location: index.php');
+    exit();
 }
 
-// notify that the login info was incorrect
-exit();
+echo 'Incorrect Signup details.';
+echo '<br><br>';
+echo '<a href="register.php">Try Again</a>';
